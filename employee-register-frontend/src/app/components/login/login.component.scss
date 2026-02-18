@@ -1,0 +1,52 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+// h3.text-center {
+//   font-size: 1.5em;
+//   margin-bottom: 5px;
+//   color: #333;
+// }
+
+form {
+  width: 50%;
+  max-width: 600px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: rgb(204, 223, 232);
+}
+
+form div {
+  margin-bottom: 10px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: bold;
+  color: #555;
+  font-size: 0.9em;
+}
+
+form input[type="text"],
+form input[type="email"] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+  font-size: 0.9em;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.click-here {
+    color: rgb(86, 86, 215);
+    cursor: pointer;
+}

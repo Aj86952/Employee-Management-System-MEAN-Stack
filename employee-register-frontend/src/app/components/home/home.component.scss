@@ -1,0 +1,25 @@
+.nav-link.active {
+  font-weight: bold;
+  color: #0d6efd;
+}
+
+.text-center {
+  color: yellowgreen;
+  text-shadow: 1px 1px 3px red;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 15px;
+  margin-top: 50px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  // background-color: rgb(204, 223, 232);
+  background: linear-gradient(to right, #ff00cc, #3333ff);
+}

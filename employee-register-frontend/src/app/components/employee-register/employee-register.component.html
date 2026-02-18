@@ -1,0 +1,131 @@
+@if(isEdit){
+<h3 class="text-center m-3">Edit Employee</h3>
+}@else {
+<h3 class="text-center m-3">Add Employee</h3>
+}
+<div class="container">
+  <form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+    <div>
+      <label for="name">Name : </label>
+      <input
+        type="text"
+        id="name"
+        placeholder="Enter name"
+        formControlName="name"
+      />
+      <div
+        *ngIf="
+          employeeForm.get('name')?.touched && employeeForm.get('name')?.invalid
+        "
+      >
+        <small
+          style="color: red"
+          *ngIf="employeeForm.get('name')?.hasError('required')"
+        >
+          Please enter name
+        </small>
+      </div>
+    </div>
+
+    <div>
+      <label for="email">Email : </label>
+      <input type="email" placeholder="Enter email" formControlName="email" />
+      <div
+        *ngIf="
+          employeeForm.get('email')?.touched &&
+          employeeForm.get('email')?.invalid
+        "
+      >
+        <small
+          style="color: red"
+          *ngIf="employeeForm.get('email')?.hasError('required')"
+        >
+          Please enter email
+        </small>
+        <small
+          style="color: red"
+          *ngIf="employeeForm.get('email')?.hasError('email')"
+        >
+          Please enter valid email
+        </small>
+      </div>
+    </div>
+
+    <div>
+      <label for="phone">Phone : </label>
+      <input
+        type="text"
+        id="phone"
+        placeholder="Enter phone"
+        formControlName="phone"
+      />
+      <div
+        *ngIf="
+          employeeForm.get('phone')?.touched &&
+          employeeForm.get('phone')?.invalid
+        "
+      >
+        <small
+          style="color: red"
+          *ngIf="employeeForm.get('phone')?.hasError('required')"
+        >
+          Please enter phone
+        </small>
+        <small
+          style="color: red"
+          *ngIf="
+            employeeForm.get('phone')?.hasError('minlength') ||
+            employeeForm.get('phone')?.hasError('maxlength')
+          "
+        >
+          Please enter valid 10 digit phone number
+        </small>
+      </div>
+    </div>
+
+    <div>
+      <label for="department">Department : </label>
+      <input
+        type="text"
+        placeholder="Enter department"
+        formControlName="department"
+      />
+      <div
+        *ngIf="
+          employeeForm.get('department')?.touched &&
+          employeeForm.get('department')?.invalid
+        "
+      >
+        <small
+          style="color: red"
+          *ngIf="employeeForm.get('department')?.hasError('required')"
+        >
+          Please enter department
+        </small>
+      </div>
+    </div>
+
+    @if(isEdit){
+    <div class="d-flex justify-content-center">
+      <button
+        type="button"
+        class="btn btn-outline btn-success mt-2"
+        [disabled]="employeeForm.invalid"
+        (click)="updateEmployeeDetails()"
+      >
+        Update
+      </button>
+    </div>
+    }@else {
+    <div class="d-flex justify-content-center">
+      <button
+        type="submit"
+        class="btn btn-outline btn-success mt-2"
+        [disabled]="employeeForm.invalid"
+      >
+        Submit
+      </button>
+    </div>
+    }
+  </form>
+</div>
